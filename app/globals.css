@@ -56,10 +56,18 @@ p{color:var(--muted);margin:0 0 20px}
 /* ---------- Header ---------- */
 .header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:24px}
-.logo{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
-.brandmark{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--navy);color:white}
-.brandmark svg{width:19px;height:19px}
-.brandblue{color:var(--blue)}
+.logo{display:inline-flex;align-items:center;gap:11px;white-space:nowrap;color:var(--ink);line-height:1}
+.brandmark{flex:none;display:block;width:36px;height:36px;border-radius:10px;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 6px 16px -8px rgba(11,27,51,.55);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.bm-tile{fill:var(--navy)}
+.bm-arc{stroke:var(--gold-light)}
+.bm-arrow{fill:var(--gold-light)}
+.bm-page{fill:#fff}
+.bm-page-r{fill:#e9eef6}
+.logo:hover .brandmark{transform:rotate(-6deg) scale(1.04)}
+.wordmark{display:inline-flex;align-items:flex-start;gap:3px}
+.wm-main{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.015em}
+.wm-main em{font-style:italic;font-weight:500;color:var(--blue);margin-left:1px}
+.wm-num{font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--gold);border:1px solid currentColor;border-radius:999px;padding:3px 5px 2px;margin-top:-3px}
 .navlinks{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:500;color:#344054}
 .navlinks>a:not(.btn){position:relative;padding:6px 0;transition:color .15s}
 .navlinks>a:not(.btn):hover,.navlinks>a[aria-current=page]{color:var(--ink)}
@@ -211,10 +219,12 @@ details p{margin:12px 0 0;max-width:640px}
 
 /* ---------- Footer ---------- */
 footer{background:var(--ink);color:#c1c8d4}
-footer .logo{color:white}
-footer .brandmark{background:var(--gold)}
-footer .brandblue{color:var(--gold-light)}
 .footergrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding:72px 0 56px}
+footer .logo{color:#fff}
+footer .bm-tile{fill:rgba(255,255,255,.06)}
+footer .brandmark{box-shadow:0 0 0 1px rgba(212,180,131,.35) inset}
+footer .wm-main em{color:var(--gold-light)}
+footer .wm-num{color:var(--gold-light)}
 .footergrid p{font-size:15px;margin-top:18px;color:#98a2b3;max-width:320px}
 .footergrid h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:white;margin-bottom:18px;font-weight:650}
 .footergrid>div>a:not(.logo){display:block;color:#98a2b3;font-size:15px;margin-bottom:10px;transition:color .15s}
@@ -259,6 +269,8 @@ footer .brandblue{color:var(--gold-light)}
 .innerhero{padding:80px 0;background:linear-gradient(180deg,var(--paper),#fff);border-bottom:1px solid var(--line)}
 .form-page .innerhero .split{align-items:start}
 .leadform{background:white;padding:32px;border:1px solid var(--line);border-radius:var(--radius-lg);display:grid;gap:18px;box-shadow:var(--shadow-lg);max-width:560px;width:100%;justify-self:end}
+.ghlform{background:white;padding:12px;border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);max-width:560px;width:100%;justify-self:end}
+.ghlform iframe{display:block}
 .leadform label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#1f2937}
 .leadform input:not([type=checkbox]),.leadform textarea{width:100%;padding:11px 13px;border:1px solid #cdd3dc;border-radius:8px;background:white;color:var(--ink);transition:border-color .15s,box-shadow .15s}
 .selectwrap{position:relative;display:block}
@@ -671,10 +683,14 @@ footer .brandblue{color:var(--gold-light)}
   .footergrid{grid-template-columns:1fr 1fr}
   .dashwrap{max-width:640px;width:100%;margin:auto}
   .float-card{right:0}
-  .leadform{justify-self:stretch;max-width:none}
+  .leadform,.ghlform{justify-self:stretch;max-width:none}
   .visual-open-book{aspect-ratio:1.6}
 }
 @media(max-width:560px){
+  .brandmark{width:32px;height:32px;border-radius:9px}
+  .logo{gap:9px}
+  .wm-main{font-size:18px}
+  .wm-num{font-size:9.5px;padding:2px 4px 1px}
   .shell{width:calc(100% - 32px)}
   .three,.four,.footergrid,.featurelist,.resource-grid{grid-template-columns:1fr}
   .hero-copy p{font-size:16px}
@@ -706,6 +722,7 @@ footer .brandblue{color:var(--gold-light)}
   .hero-bottom span:first-child{width:100%}
   .section{padding:56px 0}
   .leadform{padding:22px}
+  .ghlform{padding:6px}
   .innerhero{padding:48px 0}
   .faq{gap:24px}
   .value,.servicecard,.industry,.whitepanel{padding:22px}

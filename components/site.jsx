@@ -1,4 +1,5 @@
 'use client';
+import {BrandMark} from './brand';
 import {useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
@@ -8,7 +9,7 @@ import {ArrowUpRight,ArrowRight,BookOpen,Menu,X,Layers,Target,Zap,Filter,Workflo
 import {services} from './data';
 const icons={Layers,Target,Zap,Filter,Workflow,Megaphone,Settings,Monitor};
 export function ServiceIcon({name,size=22}){const Icon=icons[name]||Layers;return <Icon size={size}/>}
-export function Logo(){return <Link className="logo" href="/"><span className="brandmark"><BookOpen size={23}/><span/></span><span>Publishing<span className="brandblue">Growth360</span></span></Link>}
+export function Logo(){return <Link className="logo" href="/" aria-label="PublishingGrowth360 home"><BrandMark/><span className="wordmark"><span className="wm-main">Publishing<em>Growth</em></span><span className="wm-num">360</span></span></Link>}
 const nav=[['Home','/'],['About Us','/about'],['Solutions','/solutions'],['Services','/services'],['Industries','/industries'],['Resources','/resources'],['Contact','/contact']];
 /* Services mega menu: grouped inner service pages */
 const serviceGroups=[

@@ -5,6 +5,8 @@ import {AlertCircle,ArrowRight,ArrowUpRight,BookOpen,CalendarDays,Check,Compass,
 import {Button,Dashboard,FeatureList,LeadForm,ServiceCard,ServiceIcon} from '../../components/site';
 import {ServiceDetail} from '../../components/service-detail';
 import {Marquee} from '../../components/marquee';
+import {GhlForm} from '../../components/ghl-form';
+import {ghlForms} from '../../components/ghl-config';
 import {services,crmFeatures,process,faqs,industries,extra} from '../../components/data';
 
 const pad=n=>String(n).padStart(2,'0');
@@ -177,7 +179,7 @@ export default async function Page({params}){
             {!form&&!legal&&<div className="actions"><Button>Get a free consultation</Button><Button href="/services" secondary>Explore services</Button></div>}
             {form&&<ul className="form-promise">{['No-obligation conversation','Publishing-specific advice','Clear next steps'].map(x=><li key={x}><Check size={16}/>{x}</li>)}</ul>}
           </div>
-          {form?<LeadForm kind={slug}/>:heroImage?<Visual name={slug+'-hero'} image={heroImage[0]} alt={heroImage[1]} priority/>:null}
+          {form?(ghlForms[slug]?<GhlForm form={slug}/>:<LeadForm kind={slug}/>):heroImage?<Visual name={slug+'-hero'} image={heroImage[0]} alt={heroImage[1]} priority/>:null}
         </div>
       </div>
     </section>
