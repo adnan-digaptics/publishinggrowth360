@@ -1,0 +1,2 @@
+import Image from 'next/image';
+export function Visual({name,image=name,alt,priority=false}){const imageName=image==='book-reader'?'book-stack':image;const imageAlt=image==='book-reader'?'A stack of books against a soft neutral background':alt;return <div className={'visual visual-'+name}><Image src={'/images/'+imageName+'.webp'} alt={imageAlt} fill sizes="(max-width: 900px) 100vw, 50vw" priority={priority}/></div>}
