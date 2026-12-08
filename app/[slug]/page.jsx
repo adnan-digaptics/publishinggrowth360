@@ -135,6 +135,7 @@ const serviceDetails={
 };
 
 export function generateStaticParams(){return [...Object.keys(pages),...services.map(s=>s[0])].map(slug=>({slug}))}
+export const dynamicParams=false;
 
 export async function generateMetadata({params}){
   const {slug}=await params;
