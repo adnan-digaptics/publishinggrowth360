@@ -33,8 +33,8 @@ function MegaMenu({path,onNavigate}){
   },[open]);
   const go=()=>{setOpen(false);onNavigate()};
   return <div className={'navitem'+(open?' open':'')} ref={ref}
-    onMouseEnter={()=>window.matchMedia('(min-width: 901px)').matches&&setOpen(true)}
-    onMouseLeave={()=>window.matchMedia('(min-width: 901px)').matches&&setOpen(false)}>
+    onMouseEnter={()=>window.matchMedia('(min-width: 1001px)').matches&&setOpen(true)}
+    onMouseLeave={()=>window.matchMedia('(min-width: 1001px)').matches&&setOpen(false)}>
     <button type="button" className="navtrigger" aria-expanded={open} aria-controls="services-menu" data-active={active||undefined} onClick={()=>setOpen(!open)}>Services <ChevronDown size={15}/></button>
     <div className="megamenu" id="services-menu">
       <div className="mega-inner">
